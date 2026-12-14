@@ -349,8 +349,10 @@ export function ExamRoomPage() {
 
     const onVisibility = () => {
       if (document.hidden) {
-        awayStartRef.current = Date.now();
-        emitViolation("tab_hidden", "high");
+        if (!awayStartRef.current) {
+          awayStartRef.current = Date.now();
+          emitViolation("tab_hidden", "high");
+        }
       } else if (awayStartRef.current) {
         const durationMs = Date.now() - awayStartRef.current;
         awayStartRef.current = null;
@@ -367,7 +369,7 @@ export function ExamRoomPage() {
     const onBlur = () => {
       if (!awayStartRef.current) {
         awayStartRef.current = Date.now();
-        emitViolation("window_blur", "medium");
+        emitViolation("window_blur", "high");
       }
     };
 

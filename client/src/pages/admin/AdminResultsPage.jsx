@@ -171,7 +171,7 @@ export function AdminResultsPage() {
                       </td>
                       <td className="text-xs text-base-content/70">
                         {att.submittedAt
-                          ? format(new Date(att.submittedAt), "MMM d, HH:mm")
+                          ? format(new Date(att.submittedAt), "MMM d, hh:mm a")
                           : "—"}
                       </td>
                       <td className="text-right">
@@ -244,7 +244,7 @@ export function AdminResultsPage() {
                                 </span>
                               )}
                               <div className="text-base-content/50 font-mono">
-                                {format(new Date(v.createdAt), "HH:mm:ss")}
+                                {format(new Date(v.createdAt), "hh:mm:ss a")}
                               </div>
                             </div>
                             {v.snapshot && (

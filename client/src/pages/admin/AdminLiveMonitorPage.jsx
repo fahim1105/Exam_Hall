@@ -111,8 +111,31 @@ export function AdminLiveMonitorPage() {
         });
       });
 
+      socket.on("student:left", ({ attemptId }) => {
+        setStudents((prev) => {
+          if (!prev[attemptId]) return prev;
+          const next = { ...prev };
+          delete next[attemptId];
+          return next;
+        });
+        setStreams((prev) => {
+          if (!prev[attemptId]) return prev;
+          const next = { ...prev };
+          delete next[attemptId];
+          return next;
+        });
+        if (pcsRef.current.has(attemptId)) {
+          pcsRef.current.get(attemptId).close();
+          pcsRef.current.delete(attemptId);
+        }
+        setFocusedAttemptId((prev) => (prev === attemptId ? null : prev));
+      });
+
       socket.on("admin:violation", (event) => {
         setViolations((prev) => [event, ...prev].slice(0, 100));
+        if (event.type === "tab_returned" || event.type === "window_focus") {
+          return;
+        }
         setUnreadViolations((c) => c + 1);
         playAlertBeep();
 
@@ -389,9 +412,23 @@ export function AdminLiveMonitorPage() {
                 <AlertTriangle className="w-4 h-4 text-warning" />
                 Violations Feed
               </h2>
-              <span className="text-xs font-mono text-base-content/60">
-                {violations.length} events
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono text-base-content/60">
+                  {violations.length} events
+                </span>
+                {violations.length > 0 && (
+                  <button
+                    onClick={() => {
+                      setViolations([]);
+                      setUnreadViolations(0);
+                    }}
+                    className="btn btn-ghost btn-xs text-error"
+                    title="Clear violations feed"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto divide-y divide-base-300 mt-2">
@@ -431,7 +468,7 @@ export function AdminLiveMonitorPage() {
                           : ""}
                       </p>
                       <p className="text-[11px] font-mono text-base-content/50">
-                        {format(new Date(v.createdAt), "HH:mm:ss")}
+                        {format(new Date(v.createdAt), "hh:mm:ss a")}
                       </p>
                     </motion.div>
                   ))}

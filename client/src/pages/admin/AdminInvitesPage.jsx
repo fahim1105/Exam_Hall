@@ -167,7 +167,7 @@ export function AdminInvitesPage() {
                       </td>
                       <td className="text-xs text-base-content/70">
                         {inv.expiresAt
-                          ? format(new Date(inv.expiresAt), "MMM d, yyyy HH:mm")
+                          ? format(new Date(inv.expiresAt), "MMM d, yyyy hh:mm a")
                           : "Never"}
                       </td>
                       <td className="text-right space-x-1">

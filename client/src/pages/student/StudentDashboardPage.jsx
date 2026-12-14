@@ -72,7 +72,7 @@ export function StudentDashboardPage() {
                     <div className="flex flex-wrap items-center gap-4 text-xs text-base-content/65">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        Started {format(new Date(att.startedAt), "MMM d, HH:mm")}
+                        Started {format(new Date(att.startedAt), "MMM d, hh:mm a")}
                       </span>
                       {att.violationCount > 0 && (
                         <span className="inline-flex items-center gap-1 text-warning">
