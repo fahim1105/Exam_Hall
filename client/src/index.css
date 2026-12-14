@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "examhall";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: oklch(98.2% 0.006 85);
+  --color-base-200: oklch(95.5% 0.008 85);
+  --color-base-300: oklch(90.5% 0.012 85);
+  --color-base-content: oklch(22% 0.02 60);
+
+  --color-primary: oklch(43% 0.095 155);
+  --color-primary-content: oklch(98% 0.005 155);
+
+  --color-secondary: oklch(56% 0.125 38);
+  --color-secondary-content: oklch(98% 0.005 38);
+
+  --color-accent: oklch(48% 0.075 195);
+  --color-accent-content: oklch(98% 0.005 195);
+
+  --color-neutral: oklch(28% 0.015 65);
+  --color-neutral-content: oklch(96% 0.005 85);
+
+  --color-info: oklch(52% 0.11 235);
+  --color-info-content: oklch(98% 0.005 235);
+
+  --color-success: oklch(48% 0.115 150);
+  --color-success-content: oklch(98% 0.005 150);
+
+  --color-warning: oklch(68% 0.155 75);
+  --color-warning-content: oklch(20% 0.02 75);
+
+  --color-error: oklch(52% 0.185 25);
+  --color-error-content: oklch(98% 0.005 25);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --border: 1px;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.exam-no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
